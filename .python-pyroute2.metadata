@@ -1,0 +1,8 @@
+1d6ca7cb7fdad7f3a98585bb279229ea9fef8f2f  SOURCES/pyroute2-0.6.5.tar.gz
+0c828b11dcd4057fbf471dfc2a46e6c83db443de  SOURCES/pyroute2.core-0.6.5.tar.gz
+170cebc77a366fc8f39caf813311d61ef0be11b6  SOURCES/pyroute2.nslink-0.6.5.tar.gz
+30c54a18c1ce9487332a93c8c183fc6b490ce1c0  SOURCES/pyroute2.nftables-0.6.5.tar.gz
+cbbbcca52c28332ef3ae64c2c451a209fe5513d3  SOURCES/pyroute2.ethtool-0.6.5.tar.gz
+6e8b06431e2e972a3d27d086fbaef666710490b0  SOURCES/pyroute2.ipset-0.6.5.tar.gz
+f3db3d1e13bf6ea0411b03ee8662541d8018739c  SOURCES/pyroute2.ipdb-0.6.5.tar.gz
+df03994e59ec6eb1b87d0072c1c10babc8097e87  SOURCES/pyroute2.ndb-0.6.5.tar.gz
