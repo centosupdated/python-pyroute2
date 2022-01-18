@@ -9,7 +9,7 @@
 
 Name: python-%{srcname}
 Version: 0.6.5
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Pure Python netlink library
 License: GPLv2+
 URL: https://github.com/svinota/%{srcname}
@@ -35,6 +35,9 @@ IPQ.
 Summary: %{summary}
 BuildRequires: python%{python3_pkgversion}-devel
 BuildRequires: python%{python3_pkgversion}-setuptools
+%if 0%{?rhel} && 0%{?rhel} < 9
+Requires:       python3-importlib-metadata
+%endif
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{srcname}}
 
 %description -n python%{python3_pkgversion}-%{srcname}
@@ -96,7 +99,10 @@ cd ../pyroute2.ndb-%{version}
 %{python3_sitelib}/pr2modules
 
 %changelog
-* Fri Jan 14 2022 Alfredo Moralejo <amoralej@rechat.com> - 0.6.5-1
+* Tue Jan 18 2022 Alfredo Moralejo <amoralej@redhat.com> - 0.6.5-2
+- Added requirement on imporlib-metadata for CS8
+
+* Fri Jan 14 2022 Alfredo Moralejo <amoralej@redhat.com> - 0.6.5-1
 - Update to 0.6.5
 
 * Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.14-3
