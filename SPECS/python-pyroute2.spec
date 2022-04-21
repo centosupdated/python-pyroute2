@@ -8,22 +8,21 @@
 # EL>7 => python3 only
 
 Name: python-%{srcname}
-Version: 0.6.5
-Release: 2%{?dist}
+Version: 0.6.9
+Release: 1%{?dist}
 Summary: Pure Python netlink library
 License: GPLv2+
 URL: https://github.com/svinota/%{srcname}
 
 BuildArch: noarch
-Source0: https://pypi.io/packages/source/p/pyroute2/pyroute2-%{version}.tar.gz
-Source1: https://pypi.io/packages/source/p/pyroute2.core/pyroute2.core-%{version}.tar.gz
-Source2: https://pypi.io/packages/source/p/pyroute2.nslink/pyroute2.nslink-%{version}.tar.gz
-Source3: https://pypi.io/packages/source/p/pyroute2.nftables/pyroute2.nftables-%{version}.tar.gz
-Source4: https://pypi.io/packages/source/p/pyroute2.ethtool/pyroute2.ethtool-%{version}.tar.gz
-Source5: https://pypi.io/packages/source/p/pyroute2.ipset/pyroute2.ipset-%{version}.tar.gz
-Source6: https://pypi.io/packages/source/p/pyroute2.ipdb/pyroute2.ipdb-%{version}.tar.gz
-Source7: https://pypi.io/packages/source/p/pyroute2.ndb/pyroute2.ndb-%{version}.tar.gz
-
+Source0: %{pypi_source pyroute2}
+Source1: %{pypi_source pyroute2.core}
+Source2: %{pypi_source pyroute2.nslink}
+Source3: %{pypi_source pyroute2.nftables}
+Source4: %{pypi_source pyroute2.ethtool}
+Source5: %{pypi_source pyroute2.ipset}
+Source6: %{pypi_source pyroute2.ipdb}
+Source7: %{pypi_source pyroute2.ndb}
 
 %description
 PyRoute2 provides several levels of API to work with Netlink
@@ -35,9 +34,6 @@ IPQ.
 Summary: %{summary}
 BuildRequires: python%{python3_pkgversion}-devel
 BuildRequires: python%{python3_pkgversion}-setuptools
-%if 0%{?rhel} && 0%{?rhel} < 9
-Requires:       python3-importlib-metadata
-%endif
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{srcname}}
 
 %description -n python%{python3_pkgversion}-%{srcname}
@@ -99,11 +95,14 @@ cd ../pyroute2.ndb-%{version}
 %{python3_sitelib}/pr2modules
 
 %changelog
-* Tue Jan 18 2022 Alfredo Moralejo <amoralej@redhat.com> - 0.6.5-2
-- Added requirement on imporlib-metadata for CS8
+* Wed Apr 20 2022 Karolina Kula <kkula@redhat.com> - 0.6.9-1
+- Update to 0.6.9
 
-* Fri Jan 14 2022 Alfredo Moralejo <amoralej@redhat.com> - 0.6.5-1
+* Tue Feb 01 2022 Alfredo Moralejo <amoralej@rechat.com> - 0.6.5-1
 - Update to 0.6.5
+
+* Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.14-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
 
 * Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.14-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
