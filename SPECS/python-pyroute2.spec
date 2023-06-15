@@ -9,7 +9,7 @@
 
 Name: python-%{srcname}
 Version: 0.6.9
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Pure Python netlink library
 License: GPLv2+
 URL: https://github.com/svinota/%{srcname}
@@ -23,6 +23,8 @@ Source4: %{pypi_source pyroute2.ethtool}
 Source5: %{pypi_source pyroute2.ipset}
 Source6: %{pypi_source pyroute2.ipdb}
 Source7: %{pypi_source pyroute2.ndb}
+
+Patch: 0001-iproute-linux-try-to-improve-flags-when-sending-del-.patch
 
 %description
 PyRoute2 provides several levels of API to work with Netlink
@@ -55,6 +57,9 @@ tar xzvf %SOURCE4
 tar xzvf %SOURCE5
 tar xzvf %SOURCE6
 tar xzvf %SOURCE7
+cd pyroute2.core-%{version}
+%patch -p2
+cd ..
 
 %build
 %py3_build
@@ -98,6 +103,9 @@ cd ../pyroute2.ndb-%{version}
 %{python3_sitelib}/pr2modules
 
 %changelog
+* Thu Jun 15 2023 Yatin Karel <ykarel@redhat.com> - 0.6.9-3
+- Backport https://github.com/svinota/pyroute2/commit/1eb08312
+
 * Thu Apr 21 2022 Karolina Kula <kkula@redhat.com> - 0.6.9-2
 - Update to 0.6.9
 - Reintroduce condition for imporlib-metadata for CS8
