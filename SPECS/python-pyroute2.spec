@@ -9,7 +9,7 @@
 
 Name: python-%{srcname}
 Version: 0.6.6
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Pure Python netlink library
 License: GPLv2+
 URL: https://github.com/svinota/%{srcname}
@@ -24,6 +24,8 @@ Source5: https://pypi.io/packages/source/p/pyroute2.ipset/pyroute2.ipset-%{versi
 Source6: https://pypi.io/packages/source/p/pyroute2.ipdb/pyroute2.ipdb-%{version}.tar.gz
 Source7: https://pypi.io/packages/source/p/pyroute2.ndb/pyroute2.ndb-%{version}.tar.gz
 
+# Required for https://bugs.launchpad.net/tripleo/+bug/2023764
+Patch: 0001-iproute-linux-try-to-improve-flags-when-sending-del-.patch
 
 %description
 PyRoute2 provides several levels of API to work with Netlink
@@ -56,6 +58,9 @@ tar xzvf %SOURCE4
 tar xzvf %SOURCE5
 tar xzvf %SOURCE6
 tar xzvf %SOURCE7
+cd pyroute2.core-%{version}
+%patch -p2
+cd ..
 
 %build
 %py3_build
@@ -99,6 +104,10 @@ cd ../pyroute2.ndb-%{version}
 %{python3_sitelib}/pr2modules
 
 %changelog
+* Thu Jun 15 2023 Alfredo Moralejo <amoralej@redhat.com> - 0.6.6-2
+- Backport https://github.com/svinota/pyroute2/commit/1eb08312 required for kernel-5.14.0-324
+- Resolves: https://bugs.launchpad.net/tripleo/+bug/2023764
+
 * Tue Jun 07 2022 Alfredo Moralejo <amoralej@redhat.com> - 0.6.6-1
 - Update to 0.6.6
 
